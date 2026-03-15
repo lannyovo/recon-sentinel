@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h3>Target Console</h3>
+      <p>Accepted targets: localhost, private IPs, .local, .lan</p>
+    </div>
+  </div>
+
+  {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" class="target-form">
+    <div class="field">
+      <label for="target">Target</label>
+      <input
+        id="target"
+        name="target"
+        type="text"
+        placeholder="localhost or 192.168.1.10"
+        required
+      >
+    </div>
+    <button type="submit" class="primary-btn">Run Analysis</button>
+  </form>
+</section>
+
+{% if results %}
+<section class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Resolved IP</div>
+    <div class="stat-value">{{ results.summary.resolved_ip or "N/A" }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Open Ports Observed</div>
+    <div class="stat-value">{{ results.summary.observed_open_ports }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">HTTP Services</div>
+    <div class="stat-value">{{ results.summary.http_service_count }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">DNS Aliases</div>
+    <div class="stat-value">{{ results.summary.dns_alias_count }}</div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h3>Mission Warnings</h3>
+      <p>Operational limits for this safe demo build</p>
+    </div>
+  </div>
+
+  <div class="alert alert-warning">{{ results.warnings[0] }}</div>
+  <div class="alert alert-warning">{{ results.warnings[1] }}</div>
+</section>
+
+<section class="dashboard-grid">
+  <article class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>Metadata</h3>
+        <p>Execution context</p>
+      </div>
+    </div>
+    <pre>{{ results.meta | tojson(indent=2) }}</pre>
+  </article>
+
+  <article class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>Target Resolution</h3>
+        <p>Name and address data</p>
+      </div>
+    </div>
+    <pre>{{ results.target_resolution | tojson(indent=2) }}</pre>
+  </article>
+
+  <article class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>DNS Summary</h3>
+        <p>Host lookup overview</p>
+      </div>
+    </div>
+    <pre>{{ results.dns_summary | tojson(indent=2) }}</pre>
+  </article>
+
+  <article class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>Passive OS Guess</h3>
+        <p>Concept placeholder</p>
+      </div>
+    </div>
+    <pre>{{ results.passive_os_guess | tojson(indent=2) }}</pre>
+  </article>
+
+  <article class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>Service Observation</h3>
+        <p>Limited local port review</p>
+      </div>
+    </div>
+    <pre>{{ results.local_port_observation | tojson(indent=2) }}</pre>
+  </article>
+
+  <article class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>HTTP Header Review</h3>
+        <p>Basic local service metadata</p>
+      </div>
+    </div>
+    <pre>{{ results.http_headers_check | tojson(indent=2) }}</pre>
+  </article>
+
+  <article class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>Directory Wordlist Preview</h3>
+        <p>Safe sample only</p>
+      </div>
+    </div>
+    <pre>{{ results.directory_wordlist_preview | tojson(indent=2) }}</pre>
+  </article>
+
+  <article class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>Placeholder Modules</h3>
+        <p>PRD-mapped disabled components</p>
+      </div>
+    </div>
+    <pre>{{ results.placeholders | tojson(indent=2) }}</pre>
+  </article>
+</section>
+
+<section class="panel graph-panel">
+  <div class="panel-header">
+    <div>
+      <h3>Network Graph Visualization</h3>
+      <p>Rendered from current report JSON</p>
+    </div>
+  </div>
+
+  <div id="graph-root" class="graph-root"></div>
+
+  <script id="graph-data" type="application/json">
+    {{ results.visual_graph | tojson }}
+  </script>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h3>Saved Report</h3>
+      <p>Latest output file</p>
+    </div>
+  </div>
+  <p class="muted">
+    Report written to <code>results/</code> as <strong>{{ report_filename }}</strong>
+  </p>
+</section>
+{% endif %}
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h3>Recent Reports</h3>
+      <p>Latest saved JSON reports</p>
+    </div>
+  </div>
+
+  {% if saved_reports %}
+    <div class="report-table">
+      <div class="report-row report-head">
+        <div>Filename</div>
+        <div>Modified</div>
+        <div>Size (KB)</div>
+      </div>
+
+      {% for report in saved_reports %}
+      <div class="report-row">
+        <div>{{ report.name }}</div>
+        <div>{{ report.modified }}</div>
+        <div>{{ report.size_kb }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No reports saved yet.</p>
+  {% endif %}
+</section>
+
+{% endblock %}

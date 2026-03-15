@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Recon Sentinel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">◆</div>
+        <div>
+          <h1>Recon Sentinel</h1>
+          <p>Local Recon Dashboard</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Modules</div>
+        <div class="nav-item active">Dashboard</div>
+        <div class="nav-item">Target Overview</div>
+        <div class="nav-item">Service Observation</div>
+        <div class="nav-item">Graph Mapping</div>
+        <div class="nav-item">Reports</div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill blue">Python + Flask</div>
+        <div class="status-pill red">Lab Safe</div>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div>
+          <h2>Operational Dashboard</h2>
+          <p>Professional cyber-style interface for classroom-safe host analysis</p>
+        </div>
+      </header>
+
+      <main class="main">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+admin
+login
+api
+health
+status
+dashboard
+docs
+assets
+static
+uploads
